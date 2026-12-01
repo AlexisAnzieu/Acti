@@ -1,4 +1,4 @@
-import { Box, Flex, Text } from "@chakra-ui/react";
+import { Box, Flex, Link, Text } from "@chakra-ui/react";
 import { useTranslation } from "next-i18next";
 
 const FooterComponent = () => {
@@ -17,7 +17,9 @@ const FooterComponent = () => {
         fontSize="sm"
         color="muted"
       >
-        <Text>{t("footer.partOf")}</Text>
+        <Link href="https://www.h2t.club" isExternal textDecoration="underline">
+          {t("footer.initiative")}
+        </Link>
         <Text>contact@h2t.club</Text>
       </Flex>
     </Box>
