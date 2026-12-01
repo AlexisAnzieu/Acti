@@ -1,102 +1,96 @@
-<br>
-
-<h1 align="center">
-  <img src="https://user-images.githubusercontent.com/11615615/146594532-b7aeb31d-5b52-43c8-8216-4183ce4e24a5.png" width="500" />
- </h1>
-
-<h4 align="center">Reusable open source platform made to centralize whatever you want (activities in Quebec in this case).</h4>
-
 <div align="center">
 
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=AlexisAnzieu_Acti&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=AlexisAnzieu_Acti)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=AlexisAnzieu_Acti&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=AlexisAnzieu_Acti)
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=AlexisAnzieu_Acti&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=AlexisAnzieu_Acti)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=AlexisAnzieu_Acti&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=AlexisAnzieu_Acti)
-[![MIT license](https://img.shields.io/badge/License-MIT-blue.svg)](https://lbesson.mit-license.org/)
+<img src="https://user-images.githubusercontent.com/11615615/146594532-b7aeb31d-5b52-43c8-8216-4183ce4e24a5.png" alt="Actï" width="420">
+
+**What should we do in Québec? A bilingual, open source guide to outings, season by season.**
+
+[**acti.quebec**](https://www.acti.quebec) · An [h2t.club](https://www.h2t.club) initiative
+
+[![MIT license](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+<img src="docs/screenshot.jpg" alt="Actï home page: pick a season, search and browse activities" width="820">
 
 </div>
 
-<p align="center">
-  <a href="#about">About</a> •
-  <a href="#tiers">Tiers</a> •
-  <a href="#features">Features</a> •
-  <a href="#installation">Installation</a> •
-  <a href="#database">Database</a> •
-</p>
-
----
-
 ## About
 
-After two years spent surveying Quebec, an idea popped into my head: why not referencing all theses adventures within a hand-sewn website? So I could also implement all the JS fatigue in one place 💪
-
-## Tiers
-
-This idea uses a lot of tiers library/framework/Saas products without which it can't work. All of them are free to use as long as you develop an open source project.
-
-### Saas Product
-
--   **Backend API**: Vercel
--   **Database**: Supabase
--   **Deployment**: Vercel
--   **Code quality**: SonarCloud
--   **Analytics**: Google Analytics
--   **Newsletter**: Sendinblue
-
-### Very useful JS libraries
-
--   **Styling**: Chakra-UI
--   **Language**: JS/Typescript/React
--   **Framework**: NextJS
--   **Map**: Leaflet
--   **Form validation**: Formik
--   **Internationalization**: I18next
--   **Date calculation**: Dayjs
--   **Code formatting**: Eslint
-
-## Installation
-
-1. Make sure that you have [nodeJS](https://nodejs.org/en/) installed on your machine.
-2. Fill the [.env.example](.env.example) file accordingly the instructions then rename it to `.env`.
-3. The backend is decoupled from the frontend and lives in `pages/api/` folder. Here is where Supabase SaaS is called but you could replace it by any external services.
+After two years spent surveying Québec, we gathered our adventures in one place: places to go without taking a plane, sorted by season, price and carbon footprint. The platform is reusable: swap the data and it can list anything you want.
 
 ## Features
 
--   Analytics
--   [Different rendering strategies](https://www.patterns.dev/posts/rendering-patterns/) for speediness (CSR on the main list and SSG for singleton pages)
--   Filtering
--   Internationalization
--   Map service
--   Searching
+- Browse by season, search, and filter by price, carbon footprint or kid-friendliness
+- Map view
+- Illustrated slow-travel stories
+- French and English
+- Newsletter sign-up
 
-<img width="1907" alt="Screen Shot 2021-12-23 at 1 25 14 PM" src="https://user-images.githubusercontent.com/11615615/147278973-a76f0f45-aa23-4d8f-b6d8-2ef912a43990.png">
+## Getting started
 
-<img width="1907" alt="Screen Shot 2021-12-23 at 1 26 43 PM" src="https://user-images.githubusercontent.com/11615615/147279053-b6b138bc-e653-4af6-8ac1-3f7c976150bc.png">
+You need Node.js and a [Supabase](https://supabase.com) project.
 
-<img width="1907" alt="Screen Shot 2021-12-23 at 1 27 28 PM" src="https://user-images.githubusercontent.com/11615615/147279100-844df141-2b9a-4b4a-ba6c-9ded91fbaf20.png">
+```bash
+git clone https://github.com/AlexisAnzieu/Acti.git
+cd Acti
+npm install
+cp .env.example .env.local   # fill in your credentials
+npm run dev                  # http://localhost:3000
+```
+
+| Variable | Purpose |
+| --- | --- |
+| `APP_SUPABASE_URL`, `APP_SUPABASE_ANON_KEY` | Activity database |
+| `NEXT_PUBLIC_BASE_URL` | Public URL of the site |
+| `SIB_API_KEY` | Newsletter (Brevo, formerly Sendinblue) |
 
 ## Database
 
-Supabase SaaS uses Postgresql under the hood and the schema is built like this:
-| column name | data type |
-| ---------------- | ------------------------ |
+Activities live in an `activity` table. TypeScript types are in [`type/supabase.ts`](type/supabase.ts).
+
+<details>
+<summary>Schema</summary>
+
+| Column | Type |
+| --- | --- |
+| id | uuid |
+| created_at | timestamp with time zone |
+| name | jsonb |
+| description | jsonb |
 | compagny | text |
 | picture_url | text |
 | address | text |
 | city | text |
 | postal_code | text |
+| location | json |
 | phone | text |
-| price | bigint |
-| carbon_footprint | bigint |
-| id | uuid |
 | email | text |
 | website | text |
-| created_at | timestamp with time zone |
-| name | jsonb |
 | social_media | json |
-| description | jsonb |
-| location | json |
+| price | bigint |
+| carbon_footprint | bigint |
 | review | jsonb |
 | seasons | ARRAY |
 
-Openapi specifications allows us to generate [a typescript file on fly](https://supabase.com/docs/reference/javascript/generating-types) corresponding to this schema. You can find it in the repo [here](/type/supabase.ts).
+</details>
+
+## Project structure
+
+```text
+pages/            Home, activities, trips and API routes
+component/        Interface components
+content/trip/     Travel stories
+helpers/          Supabase client and formatting
+public/locales/   French and English texts
+theme.ts          Chakra UI theme
+```
+
+## Tech stack
+
+Next.js 14, React 18, TypeScript, Chakra UI, Supabase, Leaflet, next-i18next, Vercel.
+
+## Contributing
+
+Know a great outing, or found a bug? Open an [issue](https://github.com/AlexisAnzieu/Acti/issues) or a pull request.
+
+## License
+
+[MIT](LICENSE)

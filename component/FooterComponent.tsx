@@ -1,5 +1,6 @@
-import { Box, Flex, Link, Text } from "@chakra-ui/react";
+import { Box, Flex, Icon, Link, Text } from "@chakra-ui/react";
 import { useTranslation } from "next-i18next";
+import { BsGithub } from "react-icons/bs";
 
 const FooterComponent = () => {
   const { t } = useTranslation("common");
@@ -20,7 +21,17 @@ const FooterComponent = () => {
         <Link href="https://www.h2t.club" isExternal textDecoration="underline">
           {t("footer.initiative")}
         </Link>
-        <Text>contact@h2t.club</Text>
+        <Flex align="center" gap={4}>
+          <Text>contact@h2t.club</Text>
+          <Link
+            href="https://github.com/AlexisAnzieu/Acti"
+            isExternal
+            aria-label={t("footer.github")}
+            display="inline-flex"
+          >
+            <Icon as={BsGithub} boxSize={5} />
+          </Link>
+        </Flex>
       </Flex>
     </Box>
   );

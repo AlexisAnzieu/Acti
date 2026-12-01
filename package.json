@@ -1,6 +1,9 @@
 {
   "name": "acti",
   "version": "0.1.0",
+  "description": "Bilingual guide to outings in Québec, season by season",
+  "homepage": "https://www.acti.quebec",
+  "repository": "github:AlexisAnzieu/Acti",
   "private": true,
   "scripts": {
     "build": "next build",

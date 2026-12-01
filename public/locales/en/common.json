@@ -164,6 +164,7 @@
     "seeDetails": "See details"
   },
   "footer": {
-    "initiative": "An h2t.club initiative"
+    "initiative": "An h2t.club initiative",
+    "github": "Source code on GitHub"
   }
 }
