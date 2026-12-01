@@ -1,5 +1,7 @@
 import { Box, Highlight, Text, VStack } from "@chakra-ui/react";
 
+import SceneMark from "../../../../component/trainRide/SceneMark";
+
 export const Day3Content = () => (
   <VStack spacing={6} align="stretch">
     <Box>
@@ -8,7 +10,7 @@ export const Day3Content = () => (
         aux secousses intermittentes nocturnes. Une routine s'installe petit à
         petit dans les cinq mètres carrés d'habitacle partagées avec Carla et
         s'optimise heures après heures. À l'ouverture du store de la chambre une
-        surprise non des moindres nous attend. Le paysage a totalement changé.
+        surprise non des moindres nous attend. <SceneMark scene="prairie" />Le paysage a totalement changé.
         Sommes-nous dans le même hémisphère ? Les forêts marécageuses jouxtant
         les lacs gelés font maintenant place à de vastes{" "}
         <a
@@ -31,7 +33,7 @@ export const Day3Content = () => (
         </a>{" "}
         : les fameuses prairies canadiennes. Les animaux n'ont pas d'habitat où
         se cacher des regards, si bien que nous apercevons des biches et des
-        coyotes. De nombreuses fermes accompagnées de leurs{" "}
+        coyotes. <SceneMark scene="silos" />De nombreuses fermes accompagnées de leurs{" "}
         <a
           data-tooltip-id="my-tooltip"
           href="https://acti.anzieu.com/assets/9ec2d6e1-6b8c-4455-98a4-9c2f505dd8fa.jpg"
@@ -54,7 +56,7 @@ export const Day3Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        Après le petit-déjeuner, un court arrêt nous permet de nous dégourdir
+        <SceneMark scene="containers" />Après le petit-déjeuner, un court arrêt nous permet de nous dégourdir
         les jambes pour la journée. Cette gare est située au milieu d'un bien
         étrange environnement composé de milliers de containers, hauts de
         plusieurs étages, une ville de métal sans aucune habitation à l'horizon.
@@ -80,13 +82,13 @@ export const Day3Content = () => (
             dégustation de vin
           </Highlight>
         </a>
-        . Allons-y ! Nous avons passé le restant de notre après-midi dans le
+        . Allons-y ! <SceneMark scene="safari" />Nous avons passé le restant de notre après-midi dans le
         wagon panoramique à se laisser envoûter par notre musique tout en
         regardant au dehors, un vrai safari ! On ne s'en lasse pas.
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        Le train, fidèle à lui-même, file à toute allure, il est cependant temps
+        <SceneMark scene="lonely" />Le train, fidèle à lui-même, file à toute allure, il est cependant temps
         de parler de la partie logistique de ce monstre. Deux fois par jour, il
         s'arrête au milieu de zones désertiques dans des gares esseulées afin de
         faire le plein d'essence, de se ravitailler en eau et de vider les
@@ -97,7 +99,7 @@ export const Day3Content = () => (
         transportant 400 passagers sans que rien ne parvienne à le ralentir. Les
         mécaniciens réparent les avaries à la volée. Mon seul objectif demain
         est de parvenir à trouver le temps de dessiner un plan du wagon-lit.
-        Finalement, plus que les paysages, c'est le temps qui file à toute
+        Finalement, <SceneMark scene="night3" />plus que les paysages, c'est le temps qui file à toute
         allure.
       </Text>
     </Box>

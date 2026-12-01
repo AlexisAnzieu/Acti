@@ -1,21 +1,23 @@
 import { Box, Highlight, Text, VStack } from "@chakra-ui/react";
 
+import SceneMark from "../../../../component/trainRide/SceneMark";
+
 export const Day1Content = () => (
   <VStack spacing={6} align="stretch">
     <Box>
       <Text lineHeight="1.8" mb={4}>
-        Let's rewind to Day 0, when on Tuesday, May 29th, in the late afternoon,
+        <SceneMark scene="montreal" />Let's rewind to Day 0, when on Tuesday, May 29th, in the late afternoon,
         we began our railway adventure. We needed to get to Toronto to board the
         Trans-Canadian. No problem, we had already made the five-hour journey
         from Montreal to Toronto several times. The recently commissioned
-        comfortable carriages allowed us to enjoy a beautiful sunset. The only
+        comfortable carriages allowed us to enjoy a <SceneMark scene="corridor" />beautiful sunset. The only
         downside was the untimely horn blasts that occurred at every small
         intersection lacking signal barriers. With noise-canceling headphones on
         and pocket book in hand, we got a taste of our upcoming adventure.
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        Our arrival in Toronto began with a 15-minute night walk to the nearest
+        <SceneMark scene="torontoNight" />Our arrival in Toronto began with a 15-minute night walk to the nearest
         youth hostel. What followed was a rather noisy night due to{" "}
         <a
           data-tooltip-id="my-tooltip"
@@ -40,7 +42,7 @@ export const Day1Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        And here we are on Day 1!{" "}
+        <SceneMark scene="torontoDay" />And here we are on Day 1!{" "}
         <a
           data-tooltip-id="my-tooltip"
           href="https://acti.anzieu.com/assets/f7ea270c-367d-48b8-afe6-de8483714c38.jpeg"
@@ -144,7 +146,7 @@ export const Day1Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        The train conductor welcomes us aboard over the loudspeakers, two
+        <SceneMark scene="suburbs" />The train conductor welcomes us aboard over the loudspeakers, two
         minutes before engaging the speed lever. The acceleration is immediate.
         The landscape rushes by at full speed. Or almost. Our exit from
         Toronto's periphery begins at a blazing 20 km/h.
@@ -171,7 +173,7 @@ export const Day1Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        And now, how to occupy all this available time we're no longer used to?
+        <SceneMark scene="ontario" />And now, how to occupy all this available time we're no longer used to?
         Fortunately, we brought novels with us, but these surely won't be
         enough. At 2 PM,{" "}
         <a
@@ -203,7 +205,7 @@ export const Day1Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        At 5 PM, first stop in the middle of nowhere, it's barely 10 degrees but
+        <SceneMark scene="nowhere" />At 5 PM, first stop in the middle of nowhere, it's barely 10 degrees but
         everyone rushes outside to enjoy the caress of fresh wind and
         non-cramped space. Everyone curiously studies this rolling submarine,
         sailing as a crew towards the unknown through a deserted environment.
@@ -212,8 +214,9 @@ export const Day1Content = () => (
       <Text lineHeight="1.8" mb={4}>
         We're only on our first day and a common thread is already emerging: the
         perpetual movement under our feet and the continuously changing
-        landscape. The tall green pines and leafless trees are just emerging
+        landscape. <SceneMark scene="forest" />The tall green pines and leafless trees are just emerging
         from winter.{" "}
+        <SceneMark scene="lakes" />
         <a
           data-tooltip-id="my-tooltip"
           href="https://acti.anzieu.com/assets/41a4bc35-0846-409c-9716-febc27ec57c7.jpeg"
@@ -232,8 +235,8 @@ export const Day1Content = () => (
             The lakes, barely thawed
           </Highlight>
         </a>
-        , with snowmobile tracks scattered across them. The few houses lined up
-        along the railway tracks. And finally the grand finale,{" "}
+        , with snowmobile tracks scattered across them. <SceneMark scene="houses" />The few houses lined up
+        along the railway tracks. <SceneMark scene="sunset" />And finally the grand finale,{" "}
         <a
           data-tooltip-id="my-tooltip"
           href="https://acti.anzieu.com/assets/280a4968-7598-4bd1-9698-2f8740f828fb.jpeg"
@@ -252,7 +255,7 @@ export const Day1Content = () => (
             the sunset
           </Highlight>
         </a>{" "}
-        while savoring our mushroom soup at dinner. The waitress warns us about
+        while savoring our mushroom soup at dinner. <SceneMark scene="night1" />The waitress warns us about
         the time zone change as we've been without network coverage for several
         hours and thus no automatic synchronization. It would be a shame to miss
         breakfast!

@@ -1,10 +1,12 @@
 import { Box, Highlight, Text, VStack } from "@chakra-ui/react";
 
+import SceneMark from "../../../../component/trainRide/SceneMark";
+
 export const Day2Content = () => (
   <VStack spacing={6} align="stretch">
     <Box>
       <Text lineHeight="1.8" mb={4}>
-        Discussions in the hallway wake us up. We had a good night's sleep,
+        <SceneMark scene="morning1" />Discussions in the hallway wake us up. We had a good night's sleep,
         despite some agitated jolts. The mechanical iron monster continued its
         slow progression westward while we were in Morpheus's arms. It also
         passed through a pocket of network coverage, letting our smartphones
@@ -25,7 +27,7 @@ export const Day2Content = () => (
         reading material before the end of the journey. Anticipating this
         possibility, I had downloaded some music production tutorials to dive
         back into. Maybe an album by the end of the month, only time will tell!
-        At 11:30 AM, the train finally stops at a station and we're allowed to
+        At 11:30 AM, <SceneMark scene="amish" />the train finally stops at a station and we're allowed to
         get off. The fresh air on our faces revitalizes us and makes us
         increasingly aware of the confinement experienced on this train. We
         observe passengers doing impromptu jogs and all sorts of stretches. In
@@ -36,7 +38,7 @@ export const Day2Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        Next comes lunch, during which we again met two strangers. Two
+        <SceneMark scene="lakeland" />Next comes lunch, during which we again met two strangers. Two
         Australians working in the medical field: a mental health expert and an
         orthopedist. Although the conversation was somewhat laborious
         (Australian accent isn't easy), we remain interested in discovering the
@@ -127,7 +129,7 @@ export const Day2Content = () => (
           </Highlight>
         </a>{" "}
         together or drink beers. It seems everyone has deserted their cabins as
-        the games cars are packed. Once our adventure is solved, we climb{" "}
+        the games cars are packed. <SceneMark scene="dome" />Once our adventure is solved, we climb{" "}
         <a
           data-tooltip-id="my-tooltip"
           href="https://acti.anzieu.com/assets/08613dfe-f54f-4820-8751-3fbd4cfdfb36.jpg"
@@ -194,7 +196,7 @@ export const Day2Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        Time flies, and we're back to one of our flagship activities: dinner.
+        <SceneMark scene="dusk" />Time flies, and we're back to one of our flagship activities: dinner.
         This time, we meet the only person our age in our neighborhood. She's a
         young socio-politics student from the Czech Republic who spent several
         weeks on a farm in Abitibi. She's traveling alone and will meet her
@@ -214,7 +216,7 @@ export const Day2Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        A card game follows before our arrival in Winnipeg. Only two hours
+        A card game follows before <SceneMark scene="winnipeg" />our arrival in Winnipeg. Only two hours
         behind schedule. What luck! Here we are on the platforms of this city in
         the middle of Canada at 10 PM. We take advantage of it to take a{" "}
         <a
@@ -259,7 +261,7 @@ export const Day2Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        Back on the train, we're eager to hear it purring under our feet again,
+        <SceneMark scene="night2" />Back on the train, we're eager to hear it purring under our feet again,
         we put on our pajamas after a spartan shower, and we're off for the
         second night. And watch out because tonight again we're crossing a new
         time zone.

@@ -17,6 +17,8 @@ import { Tooltip } from "react-tooltip";
 
 import { Locale } from "../../../component/NavbarComponent";
 import StoryHero from "../../../component/StoryHero";
+import SceneMark from "../../../component/trainRide/SceneMark";
+import TrainRide from "../../../component/trainRide/TrainRide";
 import LazyTooltipImage from "../../../components/LazyTooltipImage";
 import { getTransCanadianContent } from "../../../content/trip/transcanadian/";
 
@@ -87,173 +89,177 @@ As for the experience itself, I can only recommend it—at least once in a lifet
   ];
 
   return (
-    <Box className="story story--train" width="100%" maxWidth="100%" overflowX="hidden">
-      <Head>
-        <title>{currentContent.title}</title>
-        <meta name="description" content={currentContent.subtitle} />
+    <>
+      <Box className="story story--train" width="100%" maxWidth="100%" overflowX="hidden">
+        <Head>
+          <title>{currentContent.title}</title>
+          <meta name="description" content={currentContent.subtitle} />
 
-        {/* Open Graph / Facebook */}
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content={currentContent.title} />
-        <meta property="og:description" content={currentContent.subtitle} />
-        {/* The og:image URL should be a direct link to an image file. 
-        Directus asset URLs are suitable for this. 
-        For best results, use an image with a 1.91:1 aspect ratio, 
-        at least 1200x630 pixels. */}
-        <meta
-          property="og:image"
-          content="https://acti.anzieu.com/assets/0921f88e-0492-426c-ad79-563566b10dc9?width=1200&height=630&fit=cover"
+          {/* Open Graph / Facebook */}
+          <meta property="og:type" content="article" />
+          <meta property="og:title" content={currentContent.title} />
+          <meta property="og:description" content={currentContent.subtitle} />
+          {/* The og:image URL should be a direct link to an image file. 
+          Directus asset URLs are suitable for this. 
+          For best results, use an image with a 1.91:1 aspect ratio, 
+          at least 1200x630 pixels. */}
+          <meta
+            property="og:image"
+            content="https://acti.anzieu.com/assets/0921f88e-0492-426c-ad79-563566b10dc9?width=1200&height=630&fit=cover"
+          />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta
+            property="og:url"
+            content="https://acti.anzieu.com/trip/transcanadian"
+          />
+          <meta property="og:site_name" content="Acti" />
+          <meta
+            property="og:locale"
+            content={lang === "fr" ? "fr_FR" : "en_US"}
+          />
+        </Head>
+        <StoryHero
+          tone="train"
+          eyebrow={t("tripsMeta.transcanadian")}
+          title={lang === "fr" ? "D’un océan à l’autre" : "Coast to Coast"}
+          subtitle={
+            lang === "fr"
+              ? "Récit d’une traversée ferroviaire à travers le Canada."
+              : "A story of a railway crossing across Canada."
+          }
         />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta
-          property="og:url"
-          content="https://acti.anzieu.com/trip/transcanadian"
-        />
-        <meta property="og:site_name" content="Acti" />
-        <meta
-          property="og:locale"
-          content={lang === "fr" ? "fr_FR" : "en_US"}
-        />
-      </Head>
-      <StoryHero
-        tone="train"
-        eyebrow={t("tripsMeta.transcanadian")}
-        title={lang === "fr" ? "D’un océan à l’autre" : "Coast to Coast"}
-        subtitle={
-          lang === "fr"
-            ? "Récit d’une traversée ferroviaire à travers le Canada."
-            : "A story of a railway crossing across Canada."
-        }
-      />
 
-      {isClient && (
-        <Tooltip
-          place="left"
-          opacity={1}
-          noArrow={true}
-          float={true}
-          id="my-tooltip"
-          style={{
-            maxWidth: "600px",
-            width: "40%",
-            borderRadius: "5%",
-            zIndex: 999,
-            padding: 0,
-            display: isLargerThan768 ? "block" : "none",
-          }}
-          render={({ activeAnchor }) => {
-            if (
-              typeof window === "undefined" ||
-              typeof document === "undefined"
-            ) {
-              return null;
-            }
+        {isClient && (
+          <Tooltip
+            place="left"
+            opacity={1}
+            noArrow={true}
+            float={true}
+            id="my-tooltip"
+            style={{
+              maxWidth: "600px",
+              width: "40%",
+              borderRadius: "5%",
+              zIndex: 999,
+              padding: 0,
+              display: isLargerThan768 ? "block" : "none",
+            }}
+            render={({ activeAnchor }) => {
+              if (
+                typeof window === "undefined" ||
+                typeof document === "undefined"
+              ) {
+                return null;
+              }
 
-            const href = activeAnchor?.getAttribute("href") ?? "";
+              const href = activeAnchor?.getAttribute("href") ?? "";
 
-            return (
-              <LazyTooltipImage
-                src={href}
-                alt=""
-                width={600}
-                height={400}
-                quality={30}
-                sizes="(max-width: 600px) 100vw, 600px"
-                style={{
-                  borderRadius: "5%",
-                  maxWidth: "100%",
-                  height: "auto",
-                }}
-              />
-            );
-          }}
-        />
-      )}
+              return (
+                <LazyTooltipImage
+                  src={href}
+                  alt=""
+                  width={600}
+                  height={400}
+                  quality={30}
+                  sizes="(max-width: 600px) 100vw, 600px"
+                  style={{
+                    borderRadius: "5%",
+                    maxWidth: "100%",
+                    height: "auto",
+                  }}
+                />
+              );
+            }}
+          />
+        )}
 
-      <Container maxW={1000} mb={100} mt={12}>
-        {/* Timeline Section */}
-        <Box className="timeline">
-          <Box className="outer">
-            {currentContent.days.map((day, index) => (
-              <TimelineCard key={index} {...day} index={index} />
-            ))}
-          </Box>
-        </Box>
-      </Container>
-
-      {/* Rétrospectives Section */}
-      <Box
-        marginTop={30}
-        width="100%"
-        display="flex"
-        flexDirection="column"
-        alignItems="center"
-        px={5}
-      >
-        <Box textAlign="center" mb={10}>
-          <Heading as="h2" fontWeight={800} fontSize={{ base: "32px", md: "44px" }}>
-            {lang === "fr" ? "Rétrospectives" : "Reflections"}
-          </Heading>
-        </Box>
-        <Box width="100%" maxWidth={900}>
-          {retrospectives.map((r, i) => (
-            <Box
-              key={i}
-              width="100%"
-              display="flex"
-              flexDirection={{ base: "column", md: "row" }}
-              justifyContent="center"
-              alignItems={{ base: "center", md: "flex-start" }}
-              mb={10}
-            >
-              <Avatar
-                ignoreFallback
-                size={"2xl"}
-                name={r.name}
-                src={r.avatar}
-                mr={{ base: 0, md: 6 }}
-                mb={{ base: 4, md: 0 }}
-                mt={1}
-              />
-              <Text
-                fontStyle="italic"
-                lineHeight="25px"
-                textAlign="justify"
-                whiteSpace="pre-line"
-                width="100%"
-                maxWidth={700}
-                display="block"
-              >
-                {r.text}
-              </Text>
+        <Container maxW={1000} mb={100} mt={12}>
+          {/* Timeline Section */}
+          <Box className="timeline">
+            <Box className="outer">
+              {currentContent.days.map((day, index) => (
+                <TimelineCard key={index} {...day} index={index} />
+              ))}
             </Box>
-          ))}
-          {retrospectives.length > 1 &&
-            retrospectives.map(
-              (_, i) =>
-                i < retrospectives.length - 1 && (
-                  <Divider key={"divider-" + i} />
-                )
-            )}
-        </Box>
+          </Box>
+        </Container>
+
+        {/* Rétrospectives Section */}
         <Box
-          fontSize={30}
-          fontFamily={"autography"}
-          textAlign={"right"}
-          maxWidth={900}
-          margin="0 auto"
-          mt={10}
+          marginTop={30}
+          width="100%"
+          display="flex"
+          flexDirection="column"
+          alignItems="center"
+          px={5}
         >
-          {lang === "fr"
-            ? "Écrit en juillet 2025 à Montréal par"
-            : "Written in July 2025 in Montreal by"}
-          <Box fontSize={80} mt={-2} textAlign="right">
-            Carla & Alexis
+          <Box textAlign="center" mb={10}>
+            <SceneMark scene="ocean" />
+            <Heading as="h2" fontWeight={800} fontSize={{ base: "32px", md: "44px" }}>
+              {lang === "fr" ? "Rétrospectives" : "Reflections"}
+            </Heading>
+          </Box>
+          <Box width="100%" maxWidth={900}>
+            {retrospectives.map((r, i) => (
+              <Box
+                key={i}
+                width="100%"
+                display="flex"
+                flexDirection={{ base: "column", md: "row" }}
+                justifyContent="center"
+                alignItems={{ base: "center", md: "flex-start" }}
+                mb={10}
+              >
+                <Avatar
+                  ignoreFallback
+                  size={"2xl"}
+                  name={r.name}
+                  src={r.avatar}
+                  mr={{ base: 0, md: 6 }}
+                  mb={{ base: 4, md: 0 }}
+                  mt={1}
+                />
+                <Text
+                  fontStyle="italic"
+                  lineHeight="25px"
+                  textAlign="justify"
+                  whiteSpace="pre-line"
+                  width="100%"
+                  maxWidth={700}
+                  display="block"
+                >
+                  {r.text}
+                </Text>
+              </Box>
+            ))}
+            {retrospectives.length > 1 &&
+              retrospectives.map(
+                (_, i) =>
+                  i < retrospectives.length - 1 && (
+                    <Divider key={"divider-" + i} />
+                  )
+              )}
+          </Box>
+          <Box
+            fontSize={30}
+            fontFamily={"autography"}
+            textAlign={"right"}
+            maxWidth={900}
+            margin="0 auto"
+            mt={10}
+          >
+            {lang === "fr"
+              ? "Écrit en juillet 2025 à Montréal par"
+              : "Written in July 2025 in Montreal by"}
+            <Box fontSize={80} mt={-2} textAlign="right">
+              Carla & Alexis
+            </Box>
           </Box>
         </Box>
       </Box>
-    </Box>
+      <TrainRide lang={lang} />
+    </>
   );
 }
 

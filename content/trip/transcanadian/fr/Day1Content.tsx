@@ -1,16 +1,18 @@
 import { Box, Highlight, Text, VStack, Tooltip } from "@chakra-ui/react";
+
+import SceneMark from "../../../../component/trainRide/SceneMark";
 import LazyTooltipImage from "../../../../components/LazyTooltipImage";
 
 export const Day1Content = () => (
   <VStack spacing={6} align="stretch">
     <Box>
       <Text lineHeight="1.8" mb={4}>
-        Remontons le fil du récit jusqu'au J-0, lorsque le mardi 29 mai en fin
+        <SceneMark scene="montreal" />Remontons le fil du récit jusqu'au J-0, lorsque le mardi 29 mai en fin
         d'après-midi nous entamons notre aventure ferroviaire. Il faut en effet
         se rendre à Toronto afin d'embarquer sur le Transcanadien. Qu'à cela ne
         tienne, nous avons déjà fait le trajet de cinq heures reliant Montréal à
         Toronto plusieurs fois. Les confortables wagons récemment mis en service
-        nous permettent de nous délecter d'un beau coucher de soleil . Seul
+        nous permettent de nous délecter d'un <SceneMark scene="corridor" />beau coucher de soleil . Seul
         bémol, les coups de klaxon intempestifs qui surviennent à la moindre
         petite intersection dénuée de barrières de signalisation. Casque
         antibruit sur les oreilles et livre de poche en main, un avant-goût de
@@ -18,7 +20,7 @@ export const Day1Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        Notre arrivée à Toronto débute par une petite marche nocturne de 15
+        <SceneMark scene="torontoNight" />Notre arrivée à Toronto débute par une petite marche nocturne de 15
         minutes jusqu'à l'auberge de jeunesse la plus proche. S'ensuit une nuit
         passablement bruyante due à{" "}
         <a
@@ -44,7 +46,7 @@ export const Day1Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        Nous voilà enfin au Jour 1 !{" "}
+        <SceneMark scene="torontoDay" />Nous voilà enfin au Jour 1 !{" "}
         <a
           data-tooltip-id="my-tooltip"
           href="https://acti.anzieu.com/assets/f7ea270c-367d-48b8-afe6-de8483714c38.jpeg"
@@ -166,7 +168,7 @@ export const Day1Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        Le conducteur du train nous accueille à bord par les haut-parleurs, deux
+        <SceneMark scene="suburbs" />Le conducteur du train nous accueille à bord par les haut-parleurs, deux
         minutes avant d'enclencher le levier de vitesse. L'accélération est
         immédiate. Le paysage fuse à toute allure. Ou presque. C'est par une
         pointe de 20 km/h que va débuter cette sortie de périphérie de Toronto.
@@ -211,7 +213,7 @@ export const Day1Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        Et maintenant, comment occuper tout ce temps disponible auquel nous ne
+        <SceneMark scene="ontario" />Et maintenant, comment occuper tout ce temps disponible auquel nous ne
         sommes plus habitués ? Par chance, nous avons embarqué avec nous des
         romans mais ces derniers ne vont sûrement pas suffire. À 14h,{" "}
         <a
@@ -243,7 +245,7 @@ export const Day1Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        À 17h, premier arrêt au milieu de l'inconnu, il fait à peine 10 degrés
+        <SceneMark scene="nowhere" />À 17h, premier arrêt au milieu de l'inconnu, il fait à peine 10 degrés
         mais tout le monde se précipite dehors afin d'apprécier la caresse du
         vent frais et l'espace non exigu.{" "}
         <a
@@ -268,8 +270,9 @@ export const Day1Content = () => (
       <Text lineHeight="1.8" mb={4}>
         Nous n'en sommes qu'à notre première journée et un fil conducteur
         commence déjà à émerger: le mouvement perpétuel sous nos pieds et le
-        paysage qui défile en continu. Les hauts pins vert et les arbres dénués
+        paysage qui défile en continu. <SceneMark scene="forest" />Les hauts pins vert et les arbres dénués
         de feuilles, sortent tout juste de l'hiver.{" "}
+        <SceneMark scene="lakes" />
         <a
           data-tooltip-id="my-tooltip"
           href="https://acti.anzieu.com/assets/41a4bc35-0846-409c-9716-febc27ec57c7.jpeg"
@@ -288,8 +291,8 @@ export const Day1Content = () => (
             Les lacs, à peine dégelés
           </Highlight>
         </a>
-        , sur lesquels sont parsemées des traces de motoneige. Les quelques
-        maisons alignées le long de la voie ferrée. Et enfin le bouquet final,{" "}
+        , sur lesquels sont parsemées des traces de motoneige. <SceneMark scene="houses" />Les quelques
+        maisons alignées le long de la voie ferrée. <SceneMark scene="sunset" />Et enfin le bouquet final,{" "}
         <a
           data-tooltip-id="my-tooltip"
           href="https://acti.anzieu.com/assets/280a4968-7598-4bd1-9698-2f8740f828fb.jpg"
@@ -308,7 +311,7 @@ export const Day1Content = () => (
             le coucher de soleil
           </Highlight>
         </a>{" "}
-        en dégustant notre crème de champignons au dîner. La serveuse nous
+        en dégustant notre crème de champignons au dîner. <SceneMark scene="night1" />La serveuse nous
         prévient du changement de fuseau horaire car cela fait plusieurs heures
         que nous n'avons plus de réseau et donc plus de synchronisation
         automatique. Ça serait bête de louper le petit déjeuner !

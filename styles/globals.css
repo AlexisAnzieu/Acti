@@ -259,3 +259,146 @@ a {
     right: -58px;
   }
 }
+
+/* Trip story: train crossing the landscapes at the bottom of the screen */
+:root {
+  --train-ride-height: clamp(84px, 16vh, 128px);
+}
+
+@media screen and (min-width: 48em) {
+  :root {
+    --train-ride-height: clamp(96px, 20vh, 184px);
+  }
+}
+
+/* Keep the focused links of the story above the strip */
+html:has(.train-ride) {
+  scroll-padding-bottom: calc(var(--train-ride-height) + 16px);
+}
+
+.train-ride {
+  height: var(--train-ride-height);
+  border-top: 3px solid #0F2E2D;
+  background: #E4F3F1;
+  transform: translateY(100%);
+  visibility: hidden;
+}
+
+.train-ride[data-ready] {
+  transform: none;
+  visibility: visible;
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.train-ride__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The train itself: hold it and pull it sideways to scroll. The hit area leaves
+   the left edge of the screen to the "back" gesture of phones. */
+.train-ride__handle {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  bottom: 0;
+  clip-path: inset(-40px -4px 0 20px);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.train-ride__handle[data-held] {
+  cursor: grabbing;
+}
+
+.train-ride__grip {
+  position: absolute;
+  right: 0;
+  bottom: 72%;
+  padding: 1px 2px;
+  border: 2px solid #0F2E2D;
+  border-radius: 999px;
+  background: #F4F6F5;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+.train-ride__grip svg {
+  display: block;
+  fill: none;
+  stroke: #0F2E2D;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Once understood, the grip only comes back on demand */
+.train-ride__handle[data-used] .train-ride__grip {
+  opacity: 0;
+}
+
+.train-ride__handle[data-held] .train-ride__grip {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .train-ride__handle:hover .train-ride__grip {
+    opacity: 1;
+  }
+}
+
+.train-ride__handle[data-direction] path {
+  opacity: .25;
+}
+
+.train-ride__handle[data-direction="up"] .train-ride__up,
+.train-ride__handle[data-direction="down"] .train-ride__down {
+  opacity: 1;
+}
+
+.train-ride__label {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  max-width: calc(100% - 32px);
+  transform: translateY(calc(-50% - 1.5px));
+  display: flex;
+  gap: 8px;
+  padding: 3px 12px;
+  border: 2px solid #0F2E2D;
+  border-radius: 999px;
+  background: #F4F6F5;
+  color: #0F2E2D;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.train-ride__label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media screen and (min-width: 48em) {
+  .train-ride__label {
+    left: 48px;
+    padding: 4px 16px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .train-ride[data-ready] {
+    transition: none;
+  }
+}
+
+@media print {
+  .train-ride {
+    display: none;
+  }
+}

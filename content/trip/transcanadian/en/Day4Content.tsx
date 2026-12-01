@@ -1,12 +1,14 @@
 import { Box, Highlight, Text, VStack } from "@chakra-ui/react";
 
+import SceneMark from "../../../../component/trainRide/SceneMark";
+
 export const Day4Content = () => (
   <VStack spacing={6} align="stretch">
     <Box>
       <Text lineHeight="1.8" mb={4}>
         We're awakened at 8 AM by the voice coming from the room speakers
         "arriving in Jasper in 10 minutes!" I open the blind wide, eager to
-        discover this new surprise landscape. What a contrast from yesterday!
+        discover this new surprise landscape. <SceneMark scene="jasper" />What a contrast from yesterday!
         The plateaus stretching horizontally now give way to
         <a
           data-tooltip-id="my-tooltip"
@@ -50,6 +52,7 @@ export const Day4Content = () => (
       <Text lineHeight="1.8" mb={4}>
         Once our tour of the premises is finished, I haven't forgotten my bet
         and manage to sneak close enough to the locomotive for a souvenir photo.{" "}
+        <SceneMark scene="engines" />
         <a
           data-tooltip-id="my-tooltip"
           href="https://acti.anzieu.com/assets/c3c2f9d5-83aa-40f2-847a-a4c7a939c77d.jpg"
@@ -73,6 +76,7 @@ export const Day4Content = () => (
         journey. Having witnessed the washing of the panoramic windows, we have
         only one strategic idea in mind at that moment, to secure a place in our
         favorite car to discover the{" "}
+        <SceneMark scene="rockies" />
         <a
           data-tooltip-id="my-tooltip"
           href="https://acti.anzieu.com/assets/c7241aed-b61a-403d-bb39-d4253f2cfbfd.jpeg"
@@ -95,7 +99,7 @@ export const Day4Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        In the distance, an emerald-colored lake stands out from the majestic
+        <SceneMark scene="emerald" />In the distance, an emerald-colored lake stands out from the majestic
         conifers that perfectly harmonize with some surrounding birch trees in
         full bloom, just barely showing their pale green coat. What a
         magnificent{" "}
@@ -118,7 +122,7 @@ export const Day4Content = () => (
           </Highlight>
         </a>{" "}
         ! The flora is slowly awakening from its winter torpor, but the fauna
-        isn't left behind. From our observatory high up, we spot a bear and a
+        isn't left behind. <SceneMark scene="fauna" />From our observatory high up, we spot a bear and a
         deer looking in our direction with curiosity. All this, of course,
         accompanied by a small glass of mimosa and a welcome appetizer. This is
         paradise!
@@ -126,17 +130,17 @@ export const Day4Content = () => (
 
       <Text lineHeight="1.8" mb={4}>
         We spent our entire afternoon under the glass dome exploring the
-        surroundings with a trained eye. Five hours doing just that. We spot
-        immense lakes unfolding below the cliffs, waterfalls with thousands of
-        hectoliters of flow, entire hectares of vegetation burned by the
-        numerous fires of previous years, and even trains several kilometers
-        long! The last scene we see, before going to dinner, resembles a
+        surroundings with a trained eye. Five hours doing just that. <SceneMark scene="bigLakes" />We spot
+        immense lakes unfolding below the cliffs, <SceneMark scene="falls" />waterfalls with thousands of
+        hectoliters of flow, <SceneMark scene="burnt" />entire hectares of vegetation burned by the
+        numerous fires of previous years, <SceneMark scene="freight" />and even trains several kilometers
+        long! <SceneMark scene="highlands" />The last scene we see, before going to dinner, resembles a
         Scottish landscape, the mountains and conifers have disappeared to make
         way for vast rolling grass expanses.
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        For the last evening, we requested to dine tête-à-tête. Having chosen
+        <SceneMark scene="lastEvening" />For the last evening, we requested to dine tête-à-tête. Having chosen
         the third service at 8 PM, which corresponds to 11 PM, 3 days earlier.
         Our energy gauge is limited, and we're apparently not the only ones as
         all other couples in the car have decided to eat alone. The end of the
@@ -144,14 +148,14 @@ export const Day4Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        At 10 PM, we hear walkie-talkie noises in the hallway. Our right-side
+        <SceneMark scene="night4" />At 10 PM, we hear walkie-talkie noises in the hallway. Our right-side
         neighbor has pressed the alarm button in his room, dedicated to the car
         attendant. An ambulance is on its way, his condition is apparently
         concerning. This is an observation I've more or less kept silent about
         throughout this narrative, but during this period, the vast majority of
         passengers are over 70 years old. Many walk with a cane and have
         difficulty moving through these corridors that undulate according to the
-        state of the rails. At 10:30 PM the convoy stops for the first time
+        state of the rails. <SceneMark scene="ambulance" />At 10:30 PM the convoy stops for the first time
         outside a station and we see flashing lights for five minutes. But
         whatever happens, the train departs, a beautiful allegory of the train
         of life.
@@ -162,7 +166,7 @@ export const Day4Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        Woken at 9 AM, we learn that we've arrived three hours ahead of schedule
+        <SceneMark scene="coast" />Woken at 9 AM, we learn that we've arrived three hours ahead of schedule
         at our destination. The conductor made no announcement to let us sleep
         peacefully, for which he should be warmly thanked. According to the car
         attendant, the journey's schedule is established with a six-hour margin
@@ -171,9 +175,9 @@ export const Day4Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        Leaving the station, we marvel at the green trees, roses, purple tulips,
+        <SceneMark scene="vancouver" />Leaving the station, we marvel at the green trees, roses, purple tulips,
         and thousand scents floating in the air. Being deprived of our senses
-        for four days catalyzed a powerful surge of freedom. In the distance, we
+        for four days catalyzed a powerful surge of freedom. <SceneMark scene="marathon" />In the distance, we
         hear shouts, we approach and realize we've arrived in the middle of the
         Vancouver marathon. An incredible stroke of luck because a large part of
         this city is closed to cars. We can wander freely with our five senses

@@ -1,5 +1,7 @@
 import { Box, Highlight, Text, VStack } from "@chakra-ui/react";
 
+import SceneMark from "../../../../component/trainRide/SceneMark";
+
 export const Day3Content = () => (
   <VStack spacing={6} align="stretch">
     <Box>
@@ -8,7 +10,7 @@ export const Day3Content = () => (
         intermittent nighttime jolts. A routine is gradually establishing itself
         in the five square meters of cabin space shared with Carla and
         optimizing hour by hour. Upon opening the room's blind, a major surprise
-        awaits us. The landscape has completely changed. Are we in the same
+        awaits us. <SceneMark scene="prairie" />The landscape has completely changed. Are we in the same
         hemisphere? The marshy forests bordering the frozen lakes have now given
         way to vast{" "}
         <a
@@ -30,7 +32,7 @@ export const Day3Content = () => (
           </Highlight>
         </a>{" "}
         : the famous Canadian prairies. Animals have nowhere to hide from view,
-        so we spot deer and coyotes. Numerous farms accompanied by their{" "}
+        so we spot deer and coyotes. <SceneMark scene="silos" />Numerous farms accompanied by their{" "}
         <a
           data-tooltip-id="my-tooltip"
           href="https://acti.anzieu.com/assets/9ec2d6e1-6b8c-4455-98a4-9c2f505dd8fa.jpg"
@@ -53,7 +55,7 @@ export const Day3Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        After breakfast, a brief stop allows us to stretch our legs for the day.
+        <SceneMark scene="containers" />After breakfast, a brief stop allows us to stretch our legs for the day.
         This station is situated in the middle of a rather strange environment
         composed of thousands of containers, stacked several stories high, a
         metal city with no dwellings in sight. The new crew on board brings some
@@ -93,13 +95,13 @@ export const Day3Content = () => (
             wine tasting
           </Highlight>
         </a>
-        . Let's go! We spent the remainder of our afternoon in the panoramic car
+        . Let's go! <SceneMark scene="safari" />We spent the remainder of our afternoon in the panoramic car
         letting ourselves be enchanted by our music while looking outside, a
         real safari! We never tire of it.
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        The train, true to itself, speeds along, however it's time to talk about
+        <SceneMark scene="lonely" />The train, true to itself, speeds along, however it's time to talk about
         the logistics of this monster. Twice a day, it stops in the middle of
         deserted areas at lonely stations to refuel, replenish water, and empty
         the garbage that accumulates during the three daily meals on board. In
@@ -108,7 +110,7 @@ export const Day3Content = () => (
         progress through mountains and valleys, carrying 400 passengers with
         nothing managing to slow it down. The mechanics repair breakdowns on the
         fly. My only goal tomorrow is to find time to draw a plan of the
-        sleeping car. Finally, more than the landscapes, it's time that's flying
+        sleeping car. <SceneMark scene="night3" />Finally, more than the landscapes, it's time that's flying
         by at full speed.
       </Text>
     </Box>

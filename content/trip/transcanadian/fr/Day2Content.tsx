@@ -1,10 +1,12 @@
 import { Box, Highlight, Text, VStack } from "@chakra-ui/react";
 
+import SceneMark from "../../../../component/trainRide/SceneMark";
+
 export const Day2Content = () => (
   <VStack spacing={6} align="stretch">
     <Box>
       <Text lineHeight="1.8" mb={4}>
-        Des discussions dans le couloir nous réveillent. La nuit fut bonne,
+        <SceneMark scene="morning1" />Des discussions dans le couloir nous réveillent. La nuit fut bonne,
         malgré quelques secousses agitées. Le monstre de fer mécanique a
         continué sa lente progression vers l'Ouest pendant que nous étions dans
         les bras de Morphée. Il a également traversé une poche de couverture
@@ -25,7 +27,7 @@ export const Day2Content = () => (
         lecture avant la fin du périple. Me doutant de cette éventualité,
         j'avais téléchargé en amont quelques tutoriels de production musicale
         afin de m'y replonger. Peut-être un album à la fin du mois, seul
-        l'avenir nous le dira ! À 11 h 30 du matin, le train s'arrête enfin en
+        l'avenir nous le dira ! <SceneMark scene="amish" />À 11 h 30 du matin, le train s'arrête enfin en
         gare et nous sommes autorisés à descendre. L'air frais sur le visage
         nous revigore et nous fait prendre de plus en plus conscience du
         confinement subi dans ce train. Nous observons les passagers faire des
@@ -37,7 +39,7 @@ export const Day2Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        S'enchaîne ensuite le repas du midi durant lequel nous avons de nouveau
+        <SceneMark scene="lakeland" />S'enchaîne ensuite le repas du midi durant lequel nous avons de nouveau
         rencontré deux inconnus. Deux australiens, travaillant dans le monde
         médical: une experte en santé mentale et un orthopédiste. Bien que la
         discussion fut quelque peu laborieuse (pas facile l'accent australien),
@@ -114,7 +116,7 @@ export const Day2Content = () => (
         Nous remarquons que les passagers du train ont déjà commencé à former
         des petits groupes. Ils jouent entre eux aux cartes ou boivent des
         bières. Il semblerait que tout le monde ait déserté sa cabine car les
-        wagons-jeux sont comblés. Une fois notre aventure résolue, nous grimpons{" "}
+        wagons-jeux sont comblés. <SceneMark scene="dome" />Une fois notre aventure résolue, nous grimpons{" "}
         <a
           data-tooltip-id="my-tooltip"
           href="https://acti.anzieu.com/assets/08613dfe-f54f-4820-8751-3fbd4cfdfb36.jpg"
@@ -166,7 +168,7 @@ export const Day2Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        Le temps file, nous voilà de retour à l'une de nos activités phare: le
+        <SceneMark scene="dusk" />Le temps file, nous voilà de retour à l'une de nos activités phare: le
         dîner. Cette fois-ci, nous faisons la connaissance de la seule personne
         de notre âge dans notre quartier. C'est une jeune étudiante en
         socio-politique, en provenance de la République tchèque, qui est restée
@@ -205,7 +207,7 @@ export const Day2Content = () => (
             une partie de cartes
           </Highlight>
         </a>{" "}
-        avant notre arrivée à Winnipeg. Seulement deux heures de retard sur le
+        avant notre <SceneMark scene="winnipeg" />arrivée à Winnipeg. Seulement deux heures de retard sur le
         programme. Quelle aubaine ! Nous voici sur les quais de{" "}
         <a
           data-tooltip-id="my-tooltip"
@@ -266,7 +268,7 @@ export const Day2Content = () => (
       </Text>
 
       <Text lineHeight="1.8" mb={4}>
-        De retour dans le convoi, nous avons hâte de l'entendre de nouveau
+        <SceneMark scene="night2" />De retour dans le convoi, nous avons hâte de l'entendre de nouveau
         ronronner sous nos pieds, nous enfilons nos pyjamas après une douche
         spartiate et c'est reparti pour la seconde nuit. Et attention car cette
         nuit encore nous traversons un nouveau fuseau horaire.
